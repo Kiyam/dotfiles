@@ -4,6 +4,11 @@
 # Feel free to omit keys that you don't use in your config.
 # If the key is absent in your config the default value is taken from this config
 
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+config-version = 2
+# v1 inferred these from the workspace bindings; v2 defaults to []
+persistent-workspaces = ["0", "6", "7", "8", "9", "i", "o", "p", "u", "y"]
+
 # You can use it to add commands that run after login to macOS user session.
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
