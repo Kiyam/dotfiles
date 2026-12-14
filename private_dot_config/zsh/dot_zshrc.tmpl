@@ -138,8 +138,9 @@ export LD_LIBRARY_PATH=$HOME/.local/lib/cuda/lib64:$LD_LIBRARY_PATH
 # ---- duf for better df ----
 alias df="duf --hide-fs squashfs"
 
-# ---- Second Claude account (kiyam@florent-leclercq.eu) ----
+# ---- Extra Claude accounts (plain `claude` = IAP) ----
 alias claude-fl="CLAUDE_CONFIG_DIR=$HOME/.claude-fl claude"
+alias claude-ucl="CLAUDE_CONFIG_DIR=$HOME/.claude-ucl claude"
 
 # ---- Zoxide ----
 eval "$(zoxide init zsh --cmd cd)"
