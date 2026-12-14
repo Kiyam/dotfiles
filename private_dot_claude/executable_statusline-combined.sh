@@ -6,9 +6,9 @@ CAVEMAN=$(printf '%s' "$INPUT" | bash "$HOME/.claude/plugins/marketplaces/cavema
 PONYTAIL=$(bash "$HOME/.claude/plugins/marketplaces/ponytail/hooks/ponytail-statusline.sh" 2>/dev/null)
 BADGES="$CAVEMAN${CAVEMAN:+${PONYTAIL:+ }}$PONYTAIL"
 
-# Account label: domain of the logged-in email (iap, ucl, florent-leclercq).
+# Account label: domain of the logged-in email (iap, ucl, fl).
 CFG_JSON="${CLAUDE_CONFIG_DIR:+$CLAUDE_CONFIG_DIR/.claude.json}"
-ACCOUNT=$(jq -r '.oauthAccount.emailAddress // empty | split("@")[1] | split(".")[0]' "${CFG_JSON:-$HOME/.claude.json}" 2>/dev/null)
+ACCOUNT=$(jq -r '.oauthAccount.emailAddress // empty | split("@")[1] | split(".")[0] | if . == "florent-leclercq" then "fl" else . end' "${CFG_JSON:-$HOME/.claude.json}" 2>/dev/null)
 
 USAGE=$(printf '%s' "$INPUT" | jq -r '
   def col(p): if p >= 90 then "\u001b[31m" elif p >= 75 then "\u001b[33m" else "\u001b[32m" end;
