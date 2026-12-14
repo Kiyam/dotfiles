@@ -6,6 +6,10 @@ CAVEMAN=$(printf '%s' "$INPUT" | bash "$HOME/.claude/plugins/marketplaces/cavema
 PONYTAIL=$(bash "$HOME/.claude/plugins/marketplaces/ponytail/hooks/ponytail-statusline.sh" 2>/dev/null)
 BADGES="$CAVEMAN${CAVEMAN:+${PONYTAIL:+ }}$PONYTAIL"
 
+# Account label: domain of the logged-in email (iap, ucl, florent-leclercq).
+CFG_JSON="${CLAUDE_CONFIG_DIR:+$CLAUDE_CONFIG_DIR/.claude.json}"
+ACCOUNT=$(jq -r '.oauthAccount.emailAddress // empty | split("@")[1] | split(".")[0]' "${CFG_JSON:-$HOME/.claude.json}" 2>/dev/null)
+
 USAGE=$(printf '%s' "$INPUT" | jq -r '
   def col(p): if p >= 90 then "\u001b[31m" elif p >= 75 then "\u001b[33m" else "\u001b[32m" end;
   def eta(t): (t - now | floor) as $s
@@ -16,10 +20,9 @@ USAGE=$(printf '%s' "$INPUT" | jq -r '
     (.cost.total_cost_usd // empty | "\u001b[2m$\(. * 100 | round / 100) session\u001b[0m")
   ] | join(" · ")' 2>/dev/null)
 
-if [ -n "$BADGES" ] && [ -n "$USAGE" ]; then
-  printf '%s  \033[2m·\033[0m  %s' "$BADGES" "$USAGE"
-elif [ -n "$BADGES" ]; then
-  printf '%s' "$BADGES"
-else
-  printf '%s' "$USAGE"
-fi
+SEP='  \033[2m·\033[0m  '
+OUT=""
+for part in "${ACCOUNT:+\033[36m$ACCOUNT\033[0m}" "$BADGES" "$USAGE"; do
+  [ -n "$part" ] && OUT="$OUT${OUT:+$SEP}$part"
+done
+printf "%b" "$OUT"
