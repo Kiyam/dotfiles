@@ -3,7 +3,7 @@
 PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
 command -v claude >/dev/null || exit 0
 set -e
-for p in claude-md-management pyright-lsp session-report swift-lsp; do
+for p in claude-md-management pyright-lsp session-report{{ if eq .chezmoi.os "darwin" }} swift-lsp{{ end }}; do
   claude plugin install "$p@claude-plugins-official" >/dev/null
 done
 # Third-party marketplaces are declared in settings.json (extraKnownMarketplaces)
