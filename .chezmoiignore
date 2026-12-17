@@ -29,6 +29,7 @@ Appdata # only manage on windows
 {{- if ne .chezmoi.hostname "prometheus" }}
 .config/systemd/user/research-digest.service
 .config/systemd/user/research-digest.timer
+.config/systemd/user/rex.service.d # Rex built-in Tailscale node, prometheus only
 {{- end }}
 
 # repo docs, not deployed
