@@ -20,15 +20,16 @@ brew "nvm"
 # tools
 brew "chezmoi"
 brew "neovim"
-brew "herdr"
-brew "tmux"           # optional, herdr is the main multiplexer
+brew "herdr"          # fallback; Rex is the main multiplexer
+brew "tmux"           # optional
 brew "uv"             # MCP servers, pyright, arxiv-rag skill
 brew "pandoc"         # arxiv-rag skill
 brew "gh"             # wizard skill, optional
 
 # GUI
-cask "ghostty"
-cask "font-space-mono-nerd-font"  # ghostty font
+cask "rex-app"        # terminal + multiplexer; install before chezmoi apply (Claude hook needs rex on PATH)
+cask "ghostty"        # fallback terminal
+cask "font-space-mono-nerd-font"  # Rex/ghostty font
 cask "aerospace"
 brew "borders"                    # launched by aerospace.toml
 cask "obsidian"                   # research vault
