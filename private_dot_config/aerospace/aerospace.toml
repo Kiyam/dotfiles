@@ -209,6 +209,10 @@ if.app-id = 'com.mitchellh.ghostty'
 run = 'move-node-to-workspace 9'
 
 [[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = 'move-node-to-workspace 9'
+
+[[on-window-detected]]
 if.app-id = 'com.tidal.desktop'
 run = 'move-node-to-workspace 0'
 
