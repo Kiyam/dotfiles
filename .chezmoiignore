@@ -29,7 +29,10 @@ Appdata # only manage on windows
 {{- if ne .chezmoi.hostname "prometheus" }}
 .config/systemd/user/research-digest.service
 .config/systemd/user/research-digest.timer
-.config/systemd/user/rex.service.d # Rex built-in Tailscale node, prometheus only
+{{- end }}
+
+{{- if not (has .chezmoi.hostname (list "prometheus" "apollo")) }}
+.config/systemd/user/rex.service.d # Rex built-in Tailscale node, servers only
 {{- end }}
 
 # repo docs, not deployed
