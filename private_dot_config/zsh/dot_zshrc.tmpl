@@ -1,6 +1,3 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
-
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -8,10 +5,6 @@ export ZSH="$HOME/.oh-my-zsh"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 {{ end }}
 
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time oh-my-zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 {{- if eq .chezmoi.hostname "hypatia-login" }}
 ZSH_THEME="gnzh"
 TERM=xterm
@@ -30,39 +23,7 @@ zstyle ':omz:update' mode auto      # update automatically without asking
 {{- end }}
 
 
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-
 ## Set the default editor to neovim
-export PATH="$PATH:/opt/nvim/"
 export EDITOR='nvim'
 export VISUAL='nvim'
 
@@ -79,24 +40,14 @@ plugins=(
   bgnotify
 )
 source $ZSH/oh-my-zsh.sh
-{{ else if eq .chezmoi.os "darwin" }}
-plugins=(
-  git
-  urltools
-  bgnotify
-  zsh-autosuggestions
-  zsh-vi-mode
-  zsh-syntax-highlighting
-)
-source $ZSH/oh-my-zsh.sh
 {{ else }}
 plugins=(
   git
   urltools
   bgnotify
   zsh-autosuggestions
-  zsh-syntax-highlighting
   zsh-vi-mode
+  zsh-syntax-highlighting  # must be last
 )
 source $ZSH/oh-my-zsh.sh
 {{ end }}
@@ -128,12 +79,6 @@ export PATH=$PATH:/usr/local/go/bin
 export PATH=$PATH:$HOME/go/bin
 export PATH=$PATH:$HOME/bin
 export PATH=$HOME/.hunk/bin:$PATH
-
-# ---- Add some CUDA folders to path ----
-export PATH=/usr/.local/cuda-10.0/bin:$PATH
-export CPATH=$HOME/.local/include/:$CPATH
-export LD_LIBRARY_PATH=$HOME/.local/lib/cuda/include:$LD_LIBRARY_PATH
-export LD_LIBRARY_PATH=$HOME/.local/lib/cuda/lib64:$LD_LIBRARY_PATH
 
 # ---- duf for better df ----
 alias df="duf --hide-fs squashfs"
@@ -222,11 +167,7 @@ alias ff=fuzzy_aerospace
 {{ end }}
 
 # ---- Loads carapace autocompletions ----
-{{ if eq .chezmoi.os "darwin" }}
-export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
-zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
-source <(carapace _carapace)
-{{ else if (or (eq .chezmoi.hostname "prometheus") (eq .chezmoi.hostname "apollo")) }}
+{{ if or (eq .chezmoi.os "darwin") (has .chezmoi.hostname (list "prometheus" "apollo")) }}
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
 source <(carapace _carapace)
@@ -243,11 +184,6 @@ export PATH="/opt/homebrew/lib/ruby/gems/3.4.0/bin:$PATH"
 export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
 {{ end }}
 
-# ---- start clifton for isambard only on MacOS -----
-{{ if eq .chezmoi.os "darwin" }}
-export PATH="/Users/kiyam/Applications:$PATH"
-{{ end }}
-
 # ---- enable lazy loading of shell secrets from bitwarden ----
 {{ if eq .chezmoi.os "darwin" }}
 load_secrets() {
@@ -257,11 +193,6 @@ load_secrets() {
 }
 {{ end }}
 
-
-# --- Linux Homebrew ---
-{{ if eq .chezmoi.hostname "hyperion" }}
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
-{{ end }}
 
 # ---- Julia -----
 {{ if eq .chezmoi.hostname "prometheus" }}

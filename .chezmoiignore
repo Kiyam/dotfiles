@@ -1,11 +1,5 @@
-{{- if ne .chezmoi.os "windows" }}
-Documents # only manage on windows
-Appdata # only manage on windows
-{{- end }}
 {{- if (and (ne .chezmoi.os "linux") (ne .chezmoi.os "darwin"))}} 
 .bashrc # only manage on linux
-.zshrc # only manage on linux
-.config/nvim/lua/plugins/custom.lua
 {{- end }}
 {{- if ne .chezmoi.os "darwin"}}
 .config/ghostty/config # only managed on macOS
