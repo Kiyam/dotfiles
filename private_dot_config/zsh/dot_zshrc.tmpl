@@ -37,14 +37,15 @@ export LS_COLORS="$(vivid generate catppuccin-macchiato)"
 plugins=(
   git
   urltools
-  bgnotify
 )
 source $ZSH/oh-my-zsh.sh
 {{ else }}
 plugins=(
   git
   urltools
-  bgnotify
+{{- if eq .chezmoi.os "darwin" }}
+  bgnotify  # headless Linux has no notification daemon
+{{- end }}
   zsh-autosuggestions
   zsh-vi-mode
   zsh-syntax-highlighting  # must be last
