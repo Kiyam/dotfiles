@@ -30,6 +30,7 @@ local herdr = {
   ["shift+r"] = { "client.config.reload" },
   ["shift+/"] = { "client.key_hints.show" }, -- ?
   ["ctrl+b"] = { "pane.send_key", { key = "ctrl+b" } },
+  a = { "pane.view_activity" },       -- picker of panes by activity: blocked Claude first, all hosts
 }
 for key, b in pairs(herdr) do rex.bind("ctrl+b>" .. key, b[1], b[2]) end
 for i = 1, 9 do rex.bind("ctrl+b>" .. i, "client.tab.goto", { index = i }) end
