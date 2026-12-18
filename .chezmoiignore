@@ -9,7 +9,7 @@
 .claude/skills/**/__pycache__
 
 {{- if not (has .chezmoi.hostname (list "kiyam-mba" "kiyam-mbp" "apollo" "prometheus")) }}
-.config/research/secrets.env
+.config/research/secrets.env* # .age kept when no key: hosts without age can't decrypt
 .claude/settings.json
 .claude/statusline-combined.sh
 .claude/hooks
