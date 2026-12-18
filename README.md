@@ -1,6 +1,6 @@
 # dotfiles
 
-chezmoi-managed config: zsh, ghostty, aerospace, neovim, herdr, tmux, and Claude Code
+chezmoi-managed config: zsh, ghostty, aerospace, neovim, herdr, and Claude Code
 (settings, hooks, skills, statusline, research-wiki tooling).
 
 ## Install on a new Mac
@@ -26,7 +26,6 @@ chezmoi-managed config: zsh, ghostty, aerospace, neovim, herdr, tmux, and Claude
 | rustup | https://rustup.rs | `.zshrc` sources `~/.cargo/env` unconditionally, errors without it |
 | node | `nvm install --lts` | nvm, Claude plugins |
 | hunk | installer from the hunk project, lands in `~/.hunk/bin` | herdr diff plugin, `/hunk` |
-| tpm | `git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm` | tmux plugins (only if using tmux) |
 | mcp-ads-arxiv | `uv tool install git+https://github.com/estevesjh/mcp-ads-arxiv --with 'bibtexparser<2'` | `~/.local/bin/research-ads-mcp` |
 | zotero-mcp | `uv tool install zotero-mcp-server` | `~/.local/bin/research-zotero-mcp` |
 | pyright, pymupdf | `uv tool install pyright` and `uv tool install pymupdf` | pyright-lsp plugin, arxiv-rag skill |

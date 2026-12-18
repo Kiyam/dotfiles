@@ -21,7 +21,6 @@ brew "nvm"
 brew "chezmoi"
 brew "neovim"
 brew "herdr"          # fallback; Rex is the main multiplexer
-brew "tmux"           # optional
 brew "uv"             # MCP servers, pyright, arxiv-rag skill
 brew "pandoc"         # arxiv-rag skill
 brew "gh"             # wizard skill, optional
