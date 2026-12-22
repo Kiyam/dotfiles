@@ -195,6 +195,11 @@ load_secrets() {
 {{ end }}
 
 
+{{ if eq .chezmoi.hostname "prometheus" -}}
+# Plain SSH logins: use the ssh-agent user service unless an agent was forwarded.
+export SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-/run/user/$UID/gnupg/S.gpg-agent.ssh}"
+{{ end }}
+
 # ---- Julia -----
 {{ if eq .chezmoi.hostname "prometheus" }}
 export PATH="/home/kiyam/.juliaup/bin:$PATH"
