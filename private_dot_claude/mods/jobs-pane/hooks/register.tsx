@@ -56,6 +56,8 @@ async function poll($: EngineInterface, t: Target): Promise<HostJobs> {
 
     return { host: t.host, jobs }
   } catch (err) {
+    // A timeout usually means the shared connection hung (e.g. its jump host stalled): drop it so the next poll reconnects.
+    await $.process.run([...SSH, '-O', 'exit', t.host], { timeoutMs: 10_000 }).catch(() => {})
     return { host: t.host, jobs: [], error: String(err) }
   }
 }
