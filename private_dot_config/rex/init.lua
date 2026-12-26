@@ -1,11 +1,10 @@
--- Rex config: herdr keymaps carried over. Prefix = ctrl+b (herdr default).
--- herdr workspace = Rex session.
+-- Rex config. Prefix = ctrl+b.
 local term = "com.superlogical.terminal"
 
--- herdr defaults behind the prefix
-local herdr = {
-  v = { "pane.split", { direction = "right" } },   -- split_vertical
-  ["-"] = { "pane.split", { direction = "down" } }, -- split_horizontal
+-- behind the prefix
+local prefix = {
+  v = { "pane.split", { direction = "right" } },
+  ["-"] = { "pane.split", { direction = "down" } },
   h = { "pane.focus", { direction = "left" } },
   j = { "pane.focus", { direction = "down" } },
   k = { "pane.focus", { direction = "up" } },
@@ -20,9 +19,9 @@ local herdr = {
   p = { "client.tab.previous" },
   ["shift+x"] = { "client.tab.close" },
   ["shift+t"] = { "client.tab.rename" },
-  w = { "session.switch" },          -- workspace_picker
-  ["shift+n"] = { "session.new" },   -- new_workspace
-  ["shift+d"] = { "session.close" }, -- close_workspace
+  w = { "session.switch" },
+  ["shift+n"] = { "session.new" },
+  ["shift+d"] = { "session.close" },
   ["shift+w"] = { "session.rename" },
   g = { "pane.go_to" },
   b = { "client.sidebar.toggle" },
@@ -32,16 +31,16 @@ local herdr = {
   ["ctrl+b"] = { "pane.send_key", { key = "ctrl+b" } },
   a = { "pane.view_activity" },       -- picker of panes by activity: blocked Claude first, all hosts
 }
-for key, b in pairs(herdr) do rex.bind("ctrl+b>" .. key, b[1], b[2]) end
+for key, b in pairs(prefix) do rex.bind("ctrl+b>" .. key, b[1], b[2]) end
 for i = 1, 9 do rex.bind("ctrl+b>" .. i, "client.tab.goto", { index = i }) end
 
--- herdr resize_mode: h/j/k/l or arrows, escape leaves
+-- resize mode (prefix+r): h/j/k/l or arrows, escape leaves
 for key, dir in pairs{ h = "left", j = "down", k = "up", l = "right",
                        left = "left", down = "down", up = "up", right = "right" } do
   rex.bind("resize/" .. key, "pane.resize", { direction = dir })
 end
 
--- herdr kiyam.close-pane: prefix+x closes pane after confirm
+-- prefix+x closes pane after confirm
 rex.action{
   name = "close_pane_confirm",
   title = "Close Pane (confirm)",
@@ -53,8 +52,8 @@ rex.action{
 }
 rex.bind("ctrl+b>x", "close_pane_confirm")
 
--- vim-herdr-navigation: ctrl+h/j/k/l moves between panes, but goes to (n)vim when it's
--- in front; nvim's after/plugin/herdr-navigation.lua hands back via `rex focus` at an edge.
+-- ctrl+h/j/k/l moves between panes, but goes to (n)vim when it's
+-- in front; nvim's after/plugin/pane-navigation.lua hands back via `rex focus` at an edge.
 local vims = { nvim = true, vim = true }
 for key, dir in pairs{ h = "left", j = "down", k = "up", l = "right" } do
   rex.bind("ctrl+" .. key, function(ctx)
@@ -66,7 +65,7 @@ for key, dir in pairs{ h = "left", j = "down", k = "up", l = "right" } do
   end)
 end
 
--- herdr-hunk-diff: open hunk in a split beside the pane, in that pane's directory.
+-- open hunk in a split beside the pane, in that pane's directory.
 -- ponytail: "send review to agent" (prefix+S) not ported; hunk's own session/comment flow covers it.
 local function hunk(name, title, key, argv)
   rex.action{

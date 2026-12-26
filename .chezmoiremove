@@ -1,1 +1,2 @@
 .config/herdr/confirm-close-pane.sh
+.config/nvim/after/plugin/herdr-navigation.lua

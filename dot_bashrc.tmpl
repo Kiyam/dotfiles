@@ -6,7 +6,7 @@ esac
 {{- if hasPrefix "inf0" .chezmoi.hostname }}
 
 # Default shell is bash on infinity (NIS, no chsh), so hand over to zsh.
-# Covers non-login shells too (herdr panes). Skipped when the parent
+# Covers non-login shells too (multiplexer panes). Skipped when the parent
 # is zsh, so typing `bash` still gives you bash.
 if [ -x /usr/bin/zsh ] && [ "$(ps -o comm= -p $PPID 2>/dev/null)" != zsh ]; then
   exec /usr/bin/zsh -l
