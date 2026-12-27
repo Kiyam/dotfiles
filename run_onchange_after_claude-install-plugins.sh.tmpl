@@ -6,7 +6,10 @@ set -e
 for p in claude-md-management pyright-lsp session-report{{ if eq .chezmoi.os "darwin" }} swift-lsp{{ end }}; do
   claude plugin install "$p@claude-plugins-official" >/dev/null
 done
-# Third-party marketplaces are declared in settings.json (extraKnownMarketplaces)
-for p in caveman@caveman ponytail@ponytail; do
+# Third-party marketplaces are declared in settings.json (extraKnownMarketplaces),
+# but a newly declared one is not fetched until it is added.
+claude plugin marketplace list | grep -q 'google/elephant-goldfish-model' ||
+  claude plugin marketplace add google/elephant-goldfish-model >/dev/null
+for p in caveman@caveman ponytail@ponytail egm@egm; do
   claude plugin install "$p" >/dev/null
 done
