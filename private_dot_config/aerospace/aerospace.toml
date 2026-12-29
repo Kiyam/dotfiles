@@ -267,3 +267,10 @@ run = 'move-node-to-workspace 0'
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
 run = 'move-node-to-workspace p'
+
+# Steam draws square corners, so give its windows a square border.
+# The sleep lets JankyBorders register the new window before it is overridden.
+[[on-window-detected]]
+if.app-id = 'com.valvesoftware.steam.helper'
+check-further-callbacks = true
+run = 'exec-and-forget sleep 1; /opt/homebrew/opt/borders/bin/borders apply-to=$AEROSPACE_WINDOW_ID style=square'
